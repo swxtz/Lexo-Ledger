@@ -1,5 +1,6 @@
 package com.swxtz.lexoledger.domain.entity;
 
+import com.swxtz.lexoledger.domain.exception.InsufficientFundsException;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -46,7 +47,7 @@ public class Wallet {
     public void debit(BigDecimal amount) {
         validatePositiveAmount(amount);
         if (this.balance.compareTo(amount) < 0) {
-            throw new IllegalStateException("Insufficient balance in wallet: " + this.id);
+            throw new InsufficientFundsException(this.id, this.balance, amount);
         }
         this.balance = this.balance.subtract(amount).setScale(4, RoundingMode.HALF_EVEN);
         this.updatedAt = Instant.now();
