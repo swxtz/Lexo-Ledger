@@ -12,7 +12,7 @@ This document outlines the development milestones, architectural goals, and engi
 * [x] Implement Flyway database migrations (`V1__create_initial_schema.sql`) for `users`, `wallets`, `transactions`, and `ledger_entries`.
 * [x] Map JPA entities with strict precision (`NUMERIC(19,4)`) and optimistic locking (`@Version`).
 * [x] Configure global exception handling returning RFC 9457 Problem Details (`application/problem+json`).
-* [ ] Expose OpenAPI / Swagger UI documentation for REST endpoints.
+* [x] Expose OpenAPI / Swagger UI documentation for REST endpoints.
 
 ---
 
